@@ -1,0 +1,16 @@
+# Secrets and local config (never upload API keys)
+.env
+.env.*
+config.js
+secrets.*
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+
+# Vercel local files
+.vercel/
+!.env.example
