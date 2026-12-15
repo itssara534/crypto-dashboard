@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Live Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Crypto Live Dashboard</h1>
+  <div class="status" id="status">Loading…</div>
+</header>
+<main>
+  <div class="error" id="error" role="alert"></div>
+
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search coin name or symbol">
+    <select id="top">
+      <option value="10">Top 10</option>
+      <option value="25" selected>Top 25</option>
+      <option value="50">Top 50</option>
+    </select>
+    <select id="direction">
+      <option value="all">All movements</option>
+      <option value="up">Gainers only (24h up)</option>
+      <option value="down">Losers only (24h down)</option>
+    </select>
+    <select id="sort">
+      <option value="rank">Sort: Market cap rank</option>
+      <option value="price">Sort: Price (high to low)</option>
+      <option value="change">Sort: 24h change (high to low)</option>
+    </select>
+    <button id="refresh" type="button">Refresh now</button>
+  </div>
+
+  <section class="cards">
+    <div class="card"><div class="label">Coins shown</div><div class="value" id="cCount">–</div></div>
+    <div class="card"><div class="label">Total market cap</div><div class="value" id="cCap">–</div></div>
+    <div class="card"><div class="label">Avg 24h change</div><div class="value" id="cAvg">–</div></div>
+    <div class="card"><div class="label">Top gainer (24h)</div><div class="value" id="cGain">–</div></div>
+    <div class="card"><div class="label">Top loser (24h)</div><div class="value" id="cLose">–</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>24h price change (%) of coins shown</h2>
+    <div class="chart-box"><canvas id="chart"></canvas></div>
+  </section>
+
+  <section class="panel">
+    <h2>Live prices</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th class="left">#</th><th class="left">Coin</th><th>Price (USD)</th><th>24h %</th><th>Market cap</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty">No coins match your filters.</div>
+  </section>
+  <footer class="attribution">
+    Data provided by <a href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer">CoinGecko</a>. Prices refresh every 5 minutes.
+  </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
