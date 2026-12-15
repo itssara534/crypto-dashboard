@@ -1,0 +1,31 @@
+:root{--bg:#0f1220;--card:#181c2e;--text:#e9ecf5;--muted:#8a91ad;--green:#2ecc71;--red:#e74c3c;--accent:#6c8cff;--line:#262b42}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:1.5rem}
+.status{color:var(--muted);font-size:.9rem}
+main{padding:20px 24px;max-width:1200px;margin:0 auto}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.controls input,.controls select,.controls button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:.95rem}
+.controls button{cursor:pointer;background:var(--accent);border-color:var(--accent);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card .label{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.card .value{font-size:1.3rem;font-weight:600;margin-top:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
+.panel h2{margin:0 0 12px;font-size:1rem}
+.chart-box{position:relative;height:320px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th.left,td.left{text-align:left}
+th{color:var(--muted);font-weight:500;font-size:.82rem;text-transform:uppercase}
+.coin{display:flex;align-items:center;gap:10px}
+.coin img{width:26px;height:26px}
+.sym{color:var(--muted);font-size:.8rem}
+.up{color:var(--green)}
+.down{color:var(--red)}
+.error{background:#3a1c22;border:1px solid var(--red);color:#ffb4ad;border-radius:10px;padding:10px 14px;margin-bottom:14px;display:none}
+.empty{text-align:center;color:var(--muted);padding:24px;display:none}
+@media (max-width:640px){th,td{padding:8px 4px;font-size:.85rem}.chart-box{height:260px}}
+
+.attribution{color:var(--muted);font-size:.85rem;text-align:center;margin:8px 0 24px}
